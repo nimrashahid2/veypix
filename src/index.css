@@ -1,111 +1,239 @@
+@import url("https://fonts.googleapis.com/css2?family=Cookie&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ============================================
+   THEME CONFIGURATION
+   Glacier and Steel
+============================================ */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Brand palette */
+  --palette-50: #f1f6f8;
+  --palette-100: #dce8ed;
+  --palette-300: #a9c2cf;
+  --palette-700: #62899a;
+  --palette-900: #293b46;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Main surfaces */
+  --background: var(--palette-50);
+  --foreground: var(--palette-900);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --card: #ffffff;
+  --card-foreground: var(--palette-900);
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  --popover: #ffffff;
+  --popover-foreground: var(--palette-900);
+
+  /* Brand colors */
+  --primary: var(--palette-900);
+  --primary-foreground: #ffffff;
+
+  --secondary: var(--palette-100);
+  --secondary-foreground: var(--palette-900);
+
+  --accent: var(--palette-700);
+  --accent-foreground: #ffffff;
+
+  /* Muted elements */
+  --muted: var(--palette-100);
+  --muted-foreground: var(--palette-700);
+
+  /* UI states */
+  --destructive: #dc4545;
+  --destructive-foreground: #ffffff;
+
+  --success: #27845c;
+  --warning: #c58a32;
+
+  /* Borders and inputs */
+  --border: var(--palette-300);
+  --input: var(--palette-300);
+  --ring: var(--palette-700);
+
+  /* Charts */
+  --chart-1: var(--palette-900);
+  --chart-2: var(--palette-700);
+  --chart-3: var(--palette-300);
+  --chart-4: #8fa9b5;
+  --chart-5: #455f6d;
+
+  /* Sidebar */
+  --sidebar: var(--palette-50);
+  --sidebar-foreground: var(--palette-900);
+  --sidebar-primary: var(--palette-900);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--palette-100);
+  --sidebar-accent-foreground: var(--palette-900);
+  --sidebar-border: var(--palette-300);
+  --sidebar-ring: var(--palette-700);
+
+  /* Ecommerce-specific tokens */
+  --price: var(--palette-900);
+  --sale: #c74747;
+  --discount: #27845c;
+  --rating: #d99b36;
+  --stock: #27845c;
+  --out-of-stock: #dc4545;
+
+  /* Radius */
+  --radius: 0.75rem;
+}
+
+/* ============================================
+   DARK THEME
+============================================ */
+
+.dark {
+  --background: #1c2930;
+  --foreground: #f1f6f8;
+
+  --card: #293b46;
+  --card-foreground: #f1f6f8;
+
+  --popover: #293b46;
+  --popover-foreground: #f1f6f8;
+
+  --primary: #a9c2cf;
+  --primary-foreground: #293b46;
+
+  --secondary: #344d5a;
+  --secondary-foreground: #f1f6f8;
+
+  --accent: #62899a;
+  --accent-foreground: #ffffff;
+
+  --muted: #344d5a;
+  --muted-foreground: #a9c2cf;
+
+  --destructive: #ef6666;
+  --destructive-foreground: #ffffff;
+
+  --success: #55b88b;
+  --warning: #e6b45e;
+
+  --border: #455f6d;
+  --input: #455f6d;
+  --ring: #a9c2cf;
+
+  --chart-1: #a9c2cf;
+  --chart-2: #62899a;
+  --chart-3: #8fa9b5;
+  --chart-4: #dce8ed;
+  --chart-5: #455f6d;
+
+  --sidebar: #202f37;
+  --sidebar-foreground: #f1f6f8;
+  --sidebar-primary: #a9c2cf;
+  --sidebar-primary-foreground: #293b46;
+  --sidebar-accent: #344d5a;
+  --sidebar-accent-foreground: #f1f6f8;
+  --sidebar-border: #455f6d;
+  --sidebar-ring: #a9c2cf;
+
+  --price: #f1f6f8;
+  --sale: #ef6666;
+  --discount: #55b88b;
+  --rating: #e6b45e;
+  --stock: #55b88b;
+  --out-of-stock: #ef6666;
+}
+
+/* ============================================
+   TAILWIND CSS V4 THEME MAPPING
+============================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-price: var(--price);
+  --color-sale: var(--sale);
+  --color-discount: var(--discount);
+  --color-rating: var(--rating);
+  --color-stock: var(--stock);
+  --color-out-of-stock: var(--out-of-stock);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ============================================
+   GLOBAL BASE STYLES
+============================================ */
+
+@layer base {
+  * {
+    @apply border-border;
   }
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  html {
+    scroll-behavior: smooth;
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  body {
+    font-family: "Cookie", cursive;
+    font-weight: 400;
+    font-style: normal;
+    @apply bg-background text-foreground;
+    font-family: Arial, Helvetica, sans-serif;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-}
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+  button {
+    cursor: pointer;
   }
-}
-p {
-  margin: 0;
-}
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  ::selection {
+    background: var(--palette-300);
+    color: var(--palette-900);
+  }
 }
