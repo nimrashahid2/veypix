@@ -20,10 +20,9 @@ const navigation = [
 type ActionIconProps = {
   label: string
   icon: LucideIcon
-  delay: number
 }
 
-function ActionIcon({ label, icon: Icon, delay }: ActionIconProps) {
+function ActionIcon({ label, icon: Icon }: ActionIconProps) {
   const shouldReduceMotion = useReducedMotion()
 
   return (
@@ -36,11 +35,9 @@ function ActionIcon({ label, icon: Icon, delay }: ActionIconProps) {
     >
       <motion.span
         aria-hidden="true"
-        animate={shouldReduceMotion ? undefined : { y: [0, -4, 0] }}
+        whileHover={shouldReduceMotion ? undefined : { y: [0, -4, 0] }}
         transition={{
-          duration: 1.8,
-          delay,
-          repeat: shouldReduceMotion ? 0 : Infinity,
+          duration: 0.4,
           ease: "easeInOut",
         }}
       >
@@ -56,7 +53,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl">
-      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center px-4 py-3 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center px-4 py-3 sm:px-6 md:grid-cols-[1fr_auto_1fr] md:px-8">
         <a
           href="/"
           aria-label="Veypix home"
@@ -68,7 +65,7 @@ export function Header() {
           <span className="text-xl font-semibold tracking-tight">veyPix</span>
         </a>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
           {navigation.map((item) => (
             <a
               key={item.label}
@@ -82,9 +79,9 @@ export function Header() {
 
         <div className="flex items-center justify-end gap-1">
           <div className="flex items-center gap-0.5">
-            <ActionIcon label="Search" icon={Search} delay={0} />
-            <ActionIcon label="Shopping cart" icon={ShoppingBag} delay={0.2} />
-            <ActionIcon label="Profile" icon={UserRound} delay={0.4} />
+            <ActionIcon label="Search" icon={Search} />
+            <ActionIcon label="Shopping cart" icon={ShoppingBag} />
+            <ActionIcon label="Profile" icon={UserRound} />
           </div>
 
           <Button
@@ -94,7 +91,7 @@ export function Header() {
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
-            className="rounded-full text-foreground hover:bg-secondary lg:hidden"
+            className="rounded-full text-foreground hover:bg-secondary md:hidden"
             onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
           >
             {mobileMenuOpen ? (
@@ -118,7 +115,7 @@ export function Header() {
               duration: shouldReduceMotion ? 0 : 0.2,
               ease: "easeInOut",
             }}
-            className="overflow-hidden border-t border-border/70 bg-background lg:hidden"
+            className="overflow-hidden border-t border-border/70 bg-background md:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6">
               {navigation.map((item) => (
